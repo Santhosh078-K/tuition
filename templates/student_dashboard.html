@@ -1,0 +1,68 @@
+{% extends "layout.html" %} {% block title %}Student Dashboard{% endblock %} {%
+block content %}
+<div class="flex flex-col items-center justify-center">
+  <h2 class="text-4xl font-bold text-center text-white mb-2">
+    Welcome, <span class="text-blue-500">{{ student.name }}</span>!
+  </h2>
+  <p class="text-gray-400 text-lg mb-8">
+    Your personalized dashboard for all things academic and financial.
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+    <div
+      class="frosted-glass p-6 rounded-2xl shadow-lg transition transform hover:scale-105"
+    >
+      <h3 class="text-2xl font-bold text-green-400 mb-4">Payments</h3>
+      <div id="payment-history" class="mt-6">
+        <h4 class="text-xl font-bold text-gray-300 mb-2">Payment History</h4>
+        <ul id="payment-list" class="space-y-2"></ul>
+        <button
+          onclick="printFeeReceipt()"
+          class="mt-4 w-full py-2 bg-gray-600 text-white font-bold rounded-lg"
+        >
+          Print Fee Receipt
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="frosted-glass p-6 rounded-2xl shadow-lg transition transform hover:scale-105"
+    >
+      <h3 class="text-2xl font-bold text-yellow-400 mb-4">Attendance</h3>
+      <div id="attendance-report"></div>
+      <button
+        onclick="printAttendanceReport()"
+        class="mt-4 w-full py-2 bg-gray-600 text-white font-bold rounded-lg"
+      >
+        Print Attendance Report
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ... (existing JavaScript for payments and chatbot) ...
+
+  function printFeeReceipt() {
+    let receiptContent = document.getElementById("payment-history").innerHTML;
+    let printWindow = window.open("", "", "height=600,width=800");
+    printWindow.document.write("<html><head><title>Fee Receipt</title>");
+    printWindow.document.write("</head><body>");
+    printWindow.document.write(receiptContent);
+    printWindow.document.write("</body></html>");
+    printWindow.document.close();
+    printWindow.print();
+  }
+
+  function printAttendanceReport() {
+    let reportContent = document.getElementById("attendance-report").innerHTML;
+    let printWindow = window.open("", "", "height=600,width=800");
+    printWindow.document.write("<html><head><title>Attendance Report</title>");
+    printWindow.document.write("</head><body>");
+    printWindow.document.write(reportContent);
+    printWindow.document.write("</body></html>");
+    printWindow.document.close();
+    printWindow.print();
+  }
+</script>
+{% endblock %}

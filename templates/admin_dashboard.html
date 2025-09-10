@@ -1,0 +1,471 @@
+{% extends "layout.html" %} {% block title %}Admin Dashboard{% endblock %} {%
+block content %}
+<div class="flex flex-col items-center justify-center">
+  <h2 class="text-4xl font-bold text-center text-white mb-2">
+    Admin Dashboard
+  </h2>
+  <p class="text-gray-400 text-lg mb-8">
+    Manage students, fees, attendance, and get a system overview.
+  </p>
+
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-8 w-full">
+    <!-- Student Management Section -->
+    <div class="bg-gray-800 p-8 rounded-xl shadow-lg col-span-1 xl:col-span-2">
+      <h3 class="text-3xl font-bold text-blue-400 mb-6">Student Management</h3>
+
+      <div class="mb-8">
+        <h4 class="text-xl font-semibold text-white mb-4">Add New Student</h4>
+        <form id="addStudentForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input
+            type="text"
+            id="name"
+            placeholder="Name"
+            required
+            class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <input
+            type="email"
+            id="email"
+            placeholder="Email"
+            required
+            class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <input
+            type="tel"
+            id="phone"
+            placeholder="Phone"
+            class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <input
+            type="text"
+            id="course"
+            placeholder="Course"
+            required
+            class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <button
+            type="submit"
+            class="sm:col-span-2 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition duration-300"
+          >
+            Add Student
+          </button>
+        </form>
+      </div>
+
+      <div>
+        <h4 class="text-xl font-semibold text-white mb-4">Student List</h4>
+        <div class="overflow-x-auto rounded-lg shadow-lg">
+          <table id="studentTable" class="min-w-full bg-gray-700">
+            <thead class="bg-gray-600">
+              <tr>
+                <th
+                  class="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider"
+                >
+                  Name
+                </th>
+                <th
+                  class="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider"
+                >
+                  Email
+                </th>
+                <th
+                  class="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider"
+                >
+                  Course
+                </th>
+                <th
+                  class="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider"
+                >
+                  Enrolled On
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-600">
+              <!-- Student rows will be injected here via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Attendance & Fees -->
+    <div class="col-span-1 flex flex-col space-y-8">
+      <!-- Attendance Management Section -->
+      <div class="bg-gray-800 p-8 rounded-xl shadow-lg">
+        <h3 class="text-3xl font-bold text-purple-400 mb-6">
+          Attendance Management
+        </h3>
+
+        <div class="mb-8">
+          <h4 class="text-xl font-semibold text-white mb-4">Mark Attendance</h4>
+          <form id="markAttendanceForm" class="flex flex-col space-y-4">
+            <select
+              id="studentSelect"
+              required
+              class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+            >
+              <option value="">-- Select Student --</option>
+            </select>
+            <input
+              type="date"
+              id="attendanceDate"
+              required
+              class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+            <select
+              id="attendanceStatus"
+              required
+              class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+            >
+              <option value="Present">Present</option>
+              <option value="Absent">Absent</option>
+              <option value="Late">Late</option>
+            </select>
+            <input
+              type="text"
+              id="attendanceRemarks"
+              placeholder="Remarks (optional)"
+              class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+            <button
+              type="submit"
+              class="py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition duration-300"
+            >
+              Mark Attendance
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Fee Management Section -->
+      <div class="bg-gray-800 p-8 rounded-xl shadow-lg">
+        <h3 class="text-3xl font-bold text-green-400 mb-6">Fee Management</h3>
+
+        <div class="mb-8">
+          <h4 class="text-xl font-semibold text-white mb-4">Add Fee Record</h4>
+          <form id="addFeeForm" class="flex flex-col space-y-4">
+            <select
+              id="feeStudentSelect"
+              required
+              class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-green-500"
+            >
+              <option value="">-- Select Student --</option>
+            </select>
+            <input
+              type="number"
+              id="feeAmount"
+              placeholder="Amount"
+              required
+              class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-green-500"
+            />
+            <input
+              type="date"
+              id="feeDueDate"
+              required
+              class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-green-500"
+            />
+            <select
+              id="feeStatus"
+              required
+              class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-green-500"
+            >
+              <option value="Unpaid">Unpaid</option>
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+            </select>
+            <textarea
+              id="feeNotes"
+              placeholder="Notes (optional)"
+              class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-green-500"
+            ></textarea>
+            <button
+              type="submit"
+              class="py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition duration-300"
+            >
+              Add Fee Record
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Report Generation Section -->
+      <div class="bg-gray-800 p-8 rounded-xl shadow-lg">
+        <h3 class="text-3xl font-bold text-red-400 mb-6">Reports</h3>
+        <button
+          id="generateReportBtn"
+          class="w-full py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition duration-300"
+        >
+          Generate Student Report
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-gray-800 p-8 rounded-xl shadow-lg w-full mt-8">
+    <h3 class="text-3xl font-bold text-green-400 mb-6">Fee Records</h3>
+    <div class="overflow-x-auto rounded-lg shadow-lg">
+      <table id="feeTable" class="min-w-full bg-gray-700">
+        <thead class="bg-gray-600">
+          <tr>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider"
+            >
+              Student Name
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider"
+            >
+              Amount
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider"
+            >
+              Due Date
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider"
+            >
+              Status
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider"
+            >
+              Notes
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-600">
+          <!-- Fee rows will be injected here via JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  async function fetchStudents() {
+    try {
+      const response = await fetch('{{ url_for("api_bp.get_students") }}');
+      const students = await response.json();
+
+      const studentTableBody = document.querySelector("#studentTable tbody");
+      const studentSelect = document.getElementById("studentSelect");
+      const feeStudentSelect = document.getElementById("feeStudentSelect");
+
+      studentTableBody.innerHTML = "";
+      studentSelect.innerHTML =
+        '<option value="">-- Select Student --</option>';
+      feeStudentSelect.innerHTML =
+        '<option value="">-- Select Student --</option>';
+
+      students.forEach((student) => {
+        // Populate student table
+        const row = document.createElement("tr");
+        row.className = "bg-gray-700 hover:bg-gray-600";
+        row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">${student.name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${
+                      student.email
+                    }</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${
+                      student.course
+                    }</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${new Date(
+                      student.enrollmentDate
+                    ).toLocaleDateString()}</td>
+                `;
+        studentTableBody.appendChild(row);
+
+        // Populate attendance dropdown
+        const option = document.createElement("option");
+        option.value = student._id;
+        option.textContent = `${student.name} (${student.email})`;
+        studentSelect.appendChild(option);
+
+        // Populate fee dropdown
+        const feeOption = option.cloneNode(true);
+        feeStudentSelect.appendChild(feeOption);
+      });
+    } catch (error) {
+      console.error("Error fetching students:", error);
+      showMessage("error", "Failed to load student data.");
+    }
+  }
+
+  async function fetchFees() {
+    try {
+      const response = await fetch('{{ url_for("api_bp.get_fees") }}');
+      const fees = await response.json();
+
+      const feeTableBody = document.querySelector("#feeTable tbody");
+      feeTableBody.innerHTML = "";
+
+      fees.forEach((fee) => {
+        const row = document.createElement("tr");
+        row.className = "bg-gray-700 hover:bg-gray-600";
+        row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">${
+                      fee.student_name
+                    }</td>
+                    <td class="px-6 py-4 whitespace-nowrap">$${fee.amount.toFixed(
+                      2
+                    )}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${new Date(
+                      fee.due_date
+                    ).toLocaleDateString()}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                          fee.status === "Paid"
+                            ? "bg-green-100 text-green-800"
+                            : fee.status === "Unpaid"
+                            ? "bg-red-100 text-red-800"
+                            : "bg-yellow-100 text-yellow-800"
+                        }">
+                            ${fee.status}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">${
+                      fee.notes || ""
+                    }</td>
+                `;
+        feeTableBody.appendChild(row);
+      });
+    } catch (error) {
+      console.error("Error fetching fees:", error);
+      showMessage("error", "Failed to load fee data.");
+    }
+  }
+
+  document
+    .getElementById("addStudentForm")
+    .addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const form = e.target;
+      const newStudent = {
+        name: form.name.value,
+        email: form.email.value,
+        phone: form.phone.value,
+        course: form.course.value,
+      };
+
+      try {
+        const response = await fetch('{{ url_for("api_bp.add_student") }}', {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(newStudent),
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+          showMessage("success", "Student added successfully!");
+          fetchStudents(); // Refresh the list
+          form.reset();
+        } else {
+          showMessage("error", data.message);
+        }
+      } catch (error) {
+        console.error("Error adding student:", error);
+        showMessage("error", "An error occurred. Please try again.");
+      }
+    });
+
+  document
+    .getElementById("markAttendanceForm")
+    .addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const form = e.target;
+      const attendanceData = {
+        studentId: form.studentSelect.value,
+        date: form.attendanceDate.value,
+        status: form.attendanceStatus.value,
+        remarks: form.attendanceRemarks.value,
+      };
+
+      try {
+        const response = await fetch(
+          '{{ url_for("api_bp.mark_attendance") }}',
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(attendanceData),
+          }
+        );
+        const data = await response.json();
+
+        if (response.ok) {
+          showMessage("success", "Attendance marked successfully!");
+          form.reset();
+        } else {
+          showMessage("error", data.message);
+        }
+      } catch (error) {
+        console.error("Error marking attendance:", error);
+        showMessage("error", "An error occurred. Please try again.");
+      }
+    });
+
+  document
+    .getElementById("addFeeForm")
+    .addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const form = e.target;
+      const feeData = {
+        studentId: form.feeStudentSelect.value,
+        amount: form.feeAmount.value,
+        dueDate: form.feeDueDate.value,
+        status: form.feeStatus.value,
+        notes: form.feeNotes.value,
+      };
+
+      try {
+        const response = await fetch('{{ url_for("api_bp.add_fee_record") }}', {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(feeData),
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+          showMessage("success", "Fee record added successfully!");
+          fetchFees(); // Refresh the fee list
+          form.reset();
+        } else {
+          showMessage("error", data.message);
+        }
+      } catch (error) {
+        console.error("Error adding fee record:", error);
+        showMessage("error", "An error occurred. Please try again.");
+      }
+    });
+
+  document
+    .getElementById("generateReportBtn")
+    .addEventListener("click", async function () {
+      this.disabled = true; // Disable button to prevent multiple clicks
+      try {
+        const response = await fetch(
+          '{{ url_for("admin_bp.generate_student_report") }}',
+          {
+            method: "POST",
+          }
+        );
+        const data = await response.json();
+
+        if (response.ok) {
+          showMessage("success", data.message);
+        } else {
+          showMessage("error", data.message);
+        }
+      } catch (error) {
+        console.error("Error generating report:", error);
+        showMessage("error", "An error occurred while generating the report.");
+      } finally {
+        this.disabled = false;
+      }
+    });
+
+  // Initial data fetch
+  fetchStudents();
+  fetchFees();
+</script>
+{% endblock %}

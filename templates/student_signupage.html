@@ -1,0 +1,121 @@
+{% extends "layout.html" %} {% block title %}Student Sign Up{% endblock %} {%
+block content %}
+<div class="min-h-screen flex items-center justify-center -mt-20 px-4">
+  <div
+    class="frosted-glass p-10 rounded-2xl shadow-2xl w-full max-w-lg transform transition-all duration-500 hover:scale-105 animate-fade-in-up"
+  >
+    <div class="text-center mb-10">
+      <h2
+        class="text-5xl font-extrabold text-white leading-tight mb-2 tracking-wide"
+      >
+        Student Sign Up
+      </h2>
+      <p class="text-md text-gray-400">Create your new academic account</p>
+    </div>
+    <form id="studentSignupForm" class="space-y-8">
+      <div>
+        <label
+          for="studentName"
+          class="block text-sm font-medium text-gray-300 mb-2"
+          >Full Name</label
+        >
+        <input
+          type="text"
+          id="studentName"
+          name="name"
+          placeholder="Enter your full name"
+          required
+          class="w-full px-5 py-3 frosted-glass form-input rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
+        />
+      </div>
+      <div>
+        <label
+          for="studentEmail"
+          class="block text-sm font-medium text-gray-300 mb-2"
+          >Email</label
+        >
+        <input
+          type="email"
+          id="studentEmail"
+          name="email"
+          placeholder="Enter your email"
+          required
+          class="w-full px-5 py-3 frosted-glass form-input rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
+        />
+      </div>
+      <div>
+        <label
+          for="studentPassword"
+          class="block text-sm font-medium text-gray-300 mb-2"
+          >Password</label
+        >
+        <input
+          type="password"
+          id="studentPassword"
+          name="password"
+          placeholder="Create a password"
+          required
+          class="w-full px-5 py-3 frosted-glass form-input rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
+        />
+      </div>
+      <div>
+        <label
+          for="studentCourse"
+          class="block text-sm font-medium text-gray-300 mb-2"
+          >Course</label
+        >
+        <input
+          type="text"
+          id="studentCourse"
+          name="course"
+          placeholder="Enter your course"
+          required
+          class="w-full px-5 py-3 frosted-glass form-input rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
+        />
+      </div>
+      <button
+        type="submit"
+        class="w-full py-4 bg-green-600 text-white font-bold rounded-lg shadow-lg transform transition-transform duration-300 hover:-translate-y-1 glow-btn"
+      >
+        Sign Up
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  document
+    .getElementById("studentSignupForm")
+    .addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value;
+      const email = document.getElementById("studentEmail").value;
+      const password = document.getElementById("studentPassword").value;
+      const course = document.getElementById("studentCourse").value;
+
+      try {
+        const response = await fetch(
+          '{{ url_for("api_bp.student_signup_api") }}',
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email, password, course }),
+          }
+        );
+        const data = await response.json();
+
+        if (response.ok) {
+          showMessage("success", data.message);
+          setTimeout(() => {
+            window.location.href = data.redirect;
+          }, 2000);
+        } else {
+          showMessage("error", data.message);
+        }
+      } catch (error) {
+        console.error("Signup error:", error);
+        showMessage("error", "An error occurred. Please try again.");
+      }
+    });
+</script>
+{% endblock %}

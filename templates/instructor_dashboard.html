@@ -1,0 +1,41 @@
+{% extends "layout.html" %} {% block title %}Instructor Dashboard{% endblock %}
+{% block content %}
+<div class="flex flex-col items-center justify-center">
+  <h2 class="text-4xl font-bold text-center text-white mb-2">
+    Welcome, <span class="text-purple-500">{{ instructor.name }}</span>!
+  </h2>
+  <p class="text-gray-400 text-lg mb-8">
+    Your dashboard to manage your courses and students.
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w- full">
+    <!-- My Profile Card -->
+    <div
+      class="bg-gray-800 p-6 rounded-xl shadow-lg transition transform hover:scale-105"
+    >
+      <h3 class="text-2xl font-bold text-purple-400 mb-4">My Profile</h3>
+      <p class="text-gray-300 mb-2">
+        <strong>Name:</strong> {{ instructor.name }}
+      </p>
+      <p class="text-gray-300 mb-2">
+        <strong>Email:</strong> {{ instructor.email }}
+      </p>
+    </div>
+
+    <!-- My Courses Card -->
+    <div
+      class="bg-gray-800 p-6 rounded-xl shadow-lg transition transform hover:scale-105"
+    >
+      <h3 class="text-2xl font-bold text-blue-400 mb-4">My Courses</h3>
+      <p class="text-gray-300 mb-2">
+        <strong>Advanced Mathematics</strong><br />Students: Alice Smith, John
+        Doe
+      </p>
+      <p class="text-gray-300 mb-2">
+        <strong>Physics Fundamentals</strong><br />Students: Bob Johnson, Jane
+        Doe
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

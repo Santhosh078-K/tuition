@@ -1,0 +1,89 @@
+{% extends "layout.html" %} {% block title %}Student Login{% endblock %} {%
+block content %}
+<div class="min-h-screen flex items-center justify-center -mt-20 px-4">
+  <div
+    class="frosted-glass p-10 rounded-2xl shadow-2xl w-full max-w-lg transform transition-all duration-500 hover:scale-105 animate-fade-in-up"
+  >
+    <div class="text-center mb-10">
+      <h2
+        class="text-5xl font-extrabold text-white leading-tight mb-2 tracking-wide"
+      >
+        Student Login
+      </h2>
+      <p class="text-md text-gray-400">Access your academic portal</p>
+    </div>
+    <form id="studentLoginForm" class="space-y-8">
+      <div>
+        <label
+          for="studentEmail"
+          class="block text-sm font-medium text-gray-300 mb-2"
+          >Email</label
+        >
+        <input
+          type="email"
+          id="studentEmail"
+          name="email"
+          placeholder="Enter your email"
+          required
+          class="w-full px-5 py-3 frosted-glass form-input rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
+        />
+      </div>
+      <div>
+        <label
+          for="studentPassword"
+          class="block text-sm font-medium text-gray-300 mb-2"
+          >Password</label
+        >
+        <input
+          type="password"
+          id="studentPassword"
+          name="password"
+          placeholder="Enter your password"
+          required
+          class="w-full px-5 py-3 frosted-glass form-input rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
+        />
+      </div>
+      <button
+        type="submit"
+        class="w-full py-4 bg-blue-600 text-white font-bold rounded-lg shadow-lg transform transition-transform duration-300 hover:-translate-y-1 glow-btn"
+      >
+        Login as Student
+      </button>
+    </form>
+    <p class="mt-8 text-center text-xs text-gray-500">
+      Demo Credentials: Email: alice.smith@example.com, Password: studentpass
+    </p>
+  </div>
+</div>
+
+<script>
+  document
+    .getElementById("studentLoginForm")
+    .addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const email = document.getElementById("studentEmail").value;
+      const password = document.getElementById("studentPassword").value;
+
+      try {
+        const response = await fetch(
+          '{{ url_for("student_bp.student_login_api") }}',
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password }),
+          }
+        );
+        const data = await response.json();
+
+        if (response.ok) {
+          window.location.href = data.redirect;
+        } else {
+          showMessage("error", data.message);
+        }
+      } catch (error) {
+        console.error("Login error:", error);
+        showMessage("error", "An error occurred. Please try again.");
+      }
+    });
+</script>
+{% endblock %} x

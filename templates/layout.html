@@ -1,0 +1,146 @@
+{% extends "base.html" %} {% block body %}
+<style>
+  body {
+    overflow: hidden;
+    background-color: #1f2937; /* Fallback color */
+  }
+
+  .video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+  }
+  .video-container video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .frosted-glass {
+    background-color: rgba(31, 41, 55, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(75, 85, 99, 0.4);
+  }
+
+  .glow-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    z-index: 1;
+  }
+
+  .glow-btn::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    height: 300%;
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 50%;
+    transition: all 0.5s ease;
+    transform: translate(-50%, -50%) scale(0);
+    z-index: -1;
+  }
+
+  .glow-btn:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+    background: rgba(99, 102, 241, 0.5);
+  }
+
+  .glow-btn:hover {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.6);
+  }
+
+  .form-input {
+    background-color: rgba(31, 41, 55, 0.8);
+    border-color: rgba(75, 85, 99, 0.6);
+    transition-property: all;
+    transition-duration: 300ms;
+  }
+
+  .form-input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
+  }
+</style>
+<div class="video-container">
+  <video autoplay loop muted playsinline>
+    <source
+      src="{{ url_for('static', filename='20250731-1822-50.7056573.mp4') }}"
+      type="video/mp4"
+    />
+    Your browser does not support the video tag.
+  </video>
+</div>
+<header
+  class="frosted-glass py-4 px-6 fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl rounded-full z-10 flex justify-between items-center shadow-lg"
+>
+  <h1 class="text-3xl font-extrabold text-blue-500">TuitionFlow</h1>
+  <nav class="flex items-center space-x-4">
+    {% if 'user_role' in session %}
+    <span class="text-gray-300"
+      >Logged in as:
+      <span class="font-semibold text-blue-300"
+        >{{ session['user_data']['name'] }}</span
+      ></span
+    >
+    <a
+      href="{{ url_for('logout') }}"
+      class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium rounded-full transition duration-200"
+      >Logout</a
+    >
+    {% else %}
+    <a
+      href="{{ url_for('student_bp.student_login_page') }}"
+      class="px-4 py-2 text-gray-300 hover:text-white rounded-full transition duration-200"
+      >Student Login</a
+    >
+    <a
+      href="{{ url_for('instructor_bp.instructor_login_page') }}"
+      class="px-4 py-2 text-gray-300 hover:text-white rounded-full transition duration-200"
+      >Instructor Login</a
+    >
+    <a
+      href="{{ url_for('admin_bp.admin_login_page') }}"
+      class="px-4 py-2 text-gray-300 hover:text-white rounded-full transition duration-200"
+      >Admin Login</a
+    >
+    {% endif %}
+  </nav>
+</header>
+
+<div class="pt-24 p-6 max-w-7xl mx-auto">
+  <div
+    id="messageBox"
+    class="hidden p-4 rounded-lg text-center font-semibold mb-4 transition duration-300"
+  ></div>
+  {% block content %}{% endblock %}
+</div>
+
+<script>
+  function showMessage(type, text) {
+    const messageBox = document.getElementById("messageBox");
+    messageBox.textContent = text;
+    messageBox.classList.remove("hidden", "bg-green-500", "bg-red-500");
+    if (type === "success") {
+      messageBox.classList.add("bg-green-500", "text-white");
+    } else if (type === "error") {
+      messageBox.classList.add("bg-red-500", "text-white");
+    }
+    setTimeout(() => {
+      messageBox.classList.add("hidden");
+    }, 5000);
+  }
+</script>
+{% endblock %}

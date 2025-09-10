@@ -1,0 +1,202 @@
+{% extends "layout.html" %} {% block title %}Admin Login{% endblock %} {% block
+content %}
+<style>
+  /* Base styles to set up the full-screen animated background */
+  body {
+    overflow: hidden;
+    background-color: #1f2937;
+  }
+
+  /* Container for the animated shapes */
+  .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+  }
+
+  /* Animated shapes */
+  .animated-bg::before,
+  .animated-bg::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(99, 102, 241, 0.5) 0%,
+      rgba(99, 102, 241, 0) 70%
+    );
+    animation: move-shapes 20s linear infinite;
+  }
+
+  .animated-bg::before {
+    width: 60vh;
+    height: 60vh;
+    top: -10vh;
+    left: -10vh;
+    animation-delay: 0s;
+  }
+
+  .animated-bg::after {
+    width: 80vh;
+    height: 80vh;
+    bottom: -20vh;
+    right: -20vh;
+    animation-delay: 10s;
+  }
+
+  @keyframes move-shapes {
+    0% {
+      transform: translate(0, 0);
+      opacity: 0.8;
+    }
+    25% {
+      transform: translate(10vw, 5vh);
+      opacity: 0.6;
+    }
+    50% {
+      transform: translate(20vw, 15vh);
+      opacity: 0.9;
+    }
+    75% {
+      transform: translate(15vw, 20vh);
+      opacity: 0.7;
+    }
+    100% {
+      transform: translate(0, 0);
+      opacity: 0.8;
+    }
+  }
+
+  /* Frosted glass effect for the login card */
+  .frosted-glass-card {
+    background-color: rgba(31, 41, 55, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(75, 85, 99, 0.4);
+  }
+
+  /* Enhanced button styling with glow effect */
+  .glow-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    z-index: 1;
+  }
+
+  .glow-btn::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    height: 300%;
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 50%;
+    transition: all 0.5s ease;
+    transform: translate(-50%, -50%) scale(0);
+    z-index: -1;
+  }
+
+  .glow-btn:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+    background: rgba(99, 102, 241, 0.5);
+  }
+
+  .glow-btn:hover {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.6);
+  }
+</style>
+<div class="animated-bg"></div>
+<div class="min-h-screen flex items-center justify-center -mt-20 px-4">
+  <div
+    class="frosted-glass-card p-10 rounded-2xl shadow-2xl w-full max-w-lg transform transition-all duration-500 hover:scale-105"
+  >
+    <div class="text-center mb-10">
+      <h2
+        class="text-5xl font-extrabold text-white leading-tight mb-2 tracking-wide"
+      >
+        Admin Login
+      </h2>
+      <p class="text-md text-gray-400">
+        Secure access to the management portal
+      </p>
+    </div>
+    <form id="adminLoginForm" class="space-y-8">
+      <div>
+        <label
+          for="adminUsername"
+          class="block text-sm font-medium text-gray-300 mb-2"
+          >Username</label
+        >
+        <input
+          type="text"
+          id="adminUsername"
+          name="username"
+          placeholder="Enter username"
+          required
+          class="w-full px-5 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
+        />
+      </div>
+      <div>
+        <label
+          for="adminPassword"
+          class="block text-sm font-medium text-gray-300 mb-2"
+          >Password</label
+        >
+        <input
+          type="password"
+          id="adminPassword"
+          name="password"
+          placeholder="Enter password"
+          required
+          class="w-full px-5 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
+        />
+      </div>
+      <button
+        type="submit"
+        class="w-full py-4 bg-blue-600 text-white font-bold rounded-lg shadow-lg transform transition-transform duration-300 hover:-translate-y-1 glow-btn"
+      >
+        Login as Admin
+      </button>
+    </form>
+    <p class="mt-8 text-center text-xs text-gray-500">
+      Demo Credentials: Username: admin, Password: password123
+    </p>
+  </div>
+</div>
+
+<script>
+  document
+    .getElementById("adminLoginForm")
+    .addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const username = document.getElementById("adminUsername").value;
+      const password = document.getElementById("adminPassword").value;
+
+      try {
+        const response = await fetch(
+          '{{ url_for("admin_bp.admin_login_api") }}',
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          }
+        );
+        const data = await response.json();
+
+        if (response.ok) {
+          window.location.href = data.redirect;
+        } else {
+          showMessage("error", data.message);
+        }
+      } catch (error) {
+        console.error("Login error:", error);
+        showMessage("error", "An error occurred. Please try again.");
+      }
+    });
+</script>
+{% endblock %}
